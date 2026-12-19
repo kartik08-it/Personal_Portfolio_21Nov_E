@@ -49,11 +49,11 @@ const About = () => {
         </Typography>
 
         <Paper sx={{ p: { xs: 2, md: 3 }, borderRadius: 4 }}>
-          <Grid container spacing={2} alignItems="stretch">
+          <Grid container spacing={2} alignItems="stretch" justifyContent="center">
           <Grid item xs={12} sm={6} lg={2.4}>
             <StatCard
               icon={<WorkOutlineIcon color="primary" />}
-              title="2+ Years"
+              title="3+ Years"
               subtitle="Industry Experience"
             />
           </Grid>

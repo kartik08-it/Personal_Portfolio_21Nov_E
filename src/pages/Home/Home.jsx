@@ -1,10 +1,10 @@
 import { useRef, useEffect } from "react";
-import About from "../sections/About";
-import Experience from "../sections/Experience";
-import Skills from "../sections/Skills";
-import Projects from "../sections/Projects";
-import Education from "../sections/Education";
-import Contact from "../sections/Contact";
+import About from "../../sections/About";
+import Experience from "../../sections/Experience";
+import Skills from "../../sections/Skills";
+import Projects from "../../sections/Projects";
+import Education from "../../sections/Education";
+import Contact from "../../sections/Contact";
 
 import {
   Box,
@@ -23,7 +23,7 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import CodeIcon from "@mui/icons-material/Code";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
-import OrganizationProjects from "../sections/OrganizationProjects";
+import OrganizationProjects from "../../sections/OrganizationProjects";
 
 /* ----------------------------------
    CONSTANTS
