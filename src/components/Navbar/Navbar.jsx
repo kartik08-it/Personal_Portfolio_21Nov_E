@@ -10,9 +10,12 @@ import {
   ListItem,
   ListItemButton,
   ListItemText,
+  Menu,
+  MenuItem,
 } from "@mui/material";
-
+import { Link } from "react-router-dom";
 import MenuIcon from "@mui/icons-material/Menu";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { useTheme } from "@mui/material/styles";
 import { useState } from "react";
 import ThemeToggle from "../ThemeToggle/ThemeToggle";
@@ -26,9 +29,18 @@ const navItems = [
   { id: "contact", label: "Contact" },
 ];
 
-const Navbar = ({ activeSection, scrollToSection }) => {
+const moreItems = [
+  { label: "System Design", to: "/systemdesign" },
+  { label: "Vibe Code", to: "/vibecode" },
+  { label: "Reverse Engineering", to: "/reverseengineering" },
+  { label: "AI Learning", to: "/ailearning" },
+  { label: "Interview Preparation", to: "/interviewpreparation" },
+];
+
+const Navbar = ({ activeSection, scrollToSection, isMorePage = false }) => {
   const theme = useTheme();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [moreMenuAnchor, setMoreMenuAnchor] = useState(null);
 
   const toggleDrawer = (open) => () => {
     setDrawerOpen(open);
@@ -72,7 +84,8 @@ const Navbar = ({ activeSection, scrollToSection }) => {
               textAlign: "left",
               "&:hover": { backgroundColor: "transparent" },
             }}
-            onClick={() => scrollToSection("top")}
+            component={Link}
+            to="/"
           >
             <Box
               component="img"
@@ -105,11 +118,13 @@ const Navbar = ({ activeSection, scrollToSection }) => {
             {navItems.map((item) => (
               <Button
                 key={item.id}
-                onClick={() => scrollToSection(item.id)}
+                component={isMorePage ? Link : "button"}
+                to={isMorePage ? `/#${item.id}` : undefined}
+                onClick={isMorePage ? undefined : () => scrollToSection(item.id)}
                 sx={{
                   textTransform: "none",
-                  color: activeSection === item.id ? "primary.main" : "text.secondary",
-                  fontWeight: activeSection === item.id ? 700 : 400,
+                  color: !isMorePage && activeSection === item.id ? "primary.main" : "text.secondary",
+                  fontWeight: !isMorePage && activeSection === item.id ? 700 : 400,
                   fontSize: "0.88rem",
                   borderRadius: 2,
                   px: 1.2,
@@ -120,6 +135,35 @@ const Navbar = ({ activeSection, scrollToSection }) => {
                 {item.label}
               </Button>
             ))}
+            <Button
+              aria-haspopup="true"
+              aria-expanded={Boolean(moreMenuAnchor)}
+              onClick={(event) => setMoreMenuAnchor(event.currentTarget)}
+              endIcon={<KeyboardArrowDownIcon />}
+              sx={{
+                textTransform: "none",
+                color: isMorePage ? "primary.main" : "text.secondary",
+                fontWeight: isMorePage ? 700 : 400,
+                fontSize: "0.88rem",
+                borderRadius: 2,
+                px: 1.2,
+                minWidth: 0,
+              }}
+            >
+              More
+            </Button>
+            <Menu
+              anchorEl={moreMenuAnchor}
+              open={Boolean(moreMenuAnchor)}
+              onClose={() => setMoreMenuAnchor(null)}
+              MenuListProps={{ "aria-label": "More pages" }}
+            >
+              {moreItems.map((item) => (
+                <MenuItem key={item.label} component={Link} to={item.to} onClick={() => setMoreMenuAnchor(null)}>
+                  {item.label}
+                </MenuItem>
+              ))}
+            </Menu>
           </Box>
 
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
@@ -136,7 +180,9 @@ const Navbar = ({ activeSection, scrollToSection }) => {
               <Button
                 variant="contained"
                 size="small"
-                onClick={() => scrollToSection("contact")}
+                component={isMorePage ? Link : "button"}
+                to={isMorePage ? "/#contact" : undefined}
+                onClick={isMorePage ? undefined : () => scrollToSection("contact")}
               >
                 Let’s talk
               </Button>
@@ -155,15 +201,27 @@ const Navbar = ({ activeSection, scrollToSection }) => {
             {navItems.map((item) => (
               <ListItem key={item.id} disablePadding>
                 <ListItemButton
-                  selected={activeSection === item.id}
+                  selected={!isMorePage && activeSection === item.id}
+                  component={isMorePage ? Link : "button"}
+                  to={isMorePage ? `/#${item.id}` : undefined}
                   onClick={() => {
-                    scrollToSection(item.id);
+                    if (!isMorePage) scrollToSection(item.id);
                     setDrawerOpen(false);
                   }}
                 >
                   <ListItemText
                     primary={item.label}
                   />
+                </ListItemButton>
+              </ListItem>
+            ))}
+            <ListItem>
+              <ListItemText primary="More" primaryTypographyProps={{ fontWeight: 700, color: "text.secondary" }} />
+            </ListItem>
+            {moreItems.map((item) => (
+              <ListItem key={item.label} disablePadding>
+                <ListItemButton component={Link} to={item.to} onClick={() => setDrawerOpen(false)} sx={{ pl: 3 }}>
+                  <ListItemText primary={item.label} />
                 </ListItemButton>
               </ListItem>
             ))}
