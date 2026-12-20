@@ -123,8 +123,8 @@ const Navbar = ({ activeSection, scrollToSection, isMorePage = false }) => {
                 onClick={isMorePage ? undefined : () => scrollToSection(item.id)}
                 sx={{
                   textTransform: "none",
-                  color: activeSection === item.id ? "primary.main" : "text.secondary",
-                  fontWeight: activeSection === item.id ? 700 : 400,
+                  color: !isMorePage && activeSection === item.id ? "primary.main" : "text.secondary",
+                  fontWeight: !isMorePage && activeSection === item.id ? 700 : 400,
                   fontSize: "0.88rem",
                   borderRadius: 2,
                   px: 1.2,
@@ -201,7 +201,7 @@ const Navbar = ({ activeSection, scrollToSection, isMorePage = false }) => {
             {navItems.map((item) => (
               <ListItem key={item.id} disablePadding>
                 <ListItemButton
-                  selected={activeSection === item.id}
+                  selected={!isMorePage && activeSection === item.id}
                   component={isMorePage ? Link : "button"}
                   to={isMorePage ? `/#${item.id}` : undefined}
                   onClick={() => {

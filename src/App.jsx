@@ -15,6 +15,7 @@ import PreparePHP from "./pages/InterviewPrepTopics/Php/PreparePHP";
 import ReverseEngineering from "./pages/ReverseEngineering/ReverseEngineering";
 import "./index.css";
 import "./App.css";
+import PrepareLaravel from "./pages/InterviewPrepTopics/Laravel/PrepareLaravel";
 
 function App() {
   const [activeSection, setActiveSection] = useState("about");
@@ -22,11 +23,15 @@ function App() {
   const isMorePage = pathname !== "/";
 
   useEffect(() => {
-    if (!hash) return;
-    const sectionId = decodeURIComponent(hash.slice(1));
-    requestAnimationFrame(() => {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    if (hash) {
+      const sectionId = decodeURIComponent(hash.slice(1));
+      requestAnimationFrame(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      return;
+    }
+
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname, hash]);
 
   const scrollToSection = (id) => {
@@ -48,6 +53,7 @@ function App() {
             <Route path="/ailearning" element={<AiLearning />} />
             <Route path="/interviewpreparation" element={<InterviewPreparation />} />
             <Route path="/preparephp" element={<PreparePHP />} />
+            <Route path="/prepareLaravel" element={<PrepareLaravel />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Box>

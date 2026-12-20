@@ -1,6 +1,5 @@
 import { Box, Chip, Container, Paper, Stack, Typography } from "@mui/material";
 import { Link } from "react-router-dom";
-import { alpha } from "@mui/material/styles";
 import LocalCafeOutlinedIcon from "@mui/icons-material/LocalCafeOutlined";
 import CoffeeOutlinedIcon from "@mui/icons-material/CoffeeOutlined";
 import LoopOutlinedIcon from "@mui/icons-material/LoopOutlined";
@@ -34,23 +33,23 @@ const practices = [
 ];
 
 const questionPrompts = [
-  { question: "WHY?", answer: "Why does this functionality exist? What problem does it solve?", color: "primary" },
-  { question: "WHEN?", answer: "When is it useful, and when would you choose something else?", color: "secondary" },
-  { question: "WHAT?", answer: "What does it do? What values, rules, or parts are involved?", color: "success" },
-  { question: "HOW?", answer: "How do you use or implement it, and what happens step by step?", color: "warning" },
+  { question: "WHY?", answer: "Why does this functionality exist? What problem does it solve?" },
+  { question: "WHEN?", answer: "When is it useful, and when would you choose something else?" },
+  { question: "WHAT?", answer: "What does it do? What values, rules, or parts are involved?" },
+  { question: "HOW?", answer: "How do you use or implement it, and what happens step by step?" },
 ];
 
 const coreAreas = [
-  { name: "PHP", icon: CodeOutlinedIcon, color: "primary", to: "/preparephp" },
-  { name: "Laravel", icon: LayersOutlinedIcon, color: "error" },
-  { name: "JavaScript", icon: DataObjectOutlinedIcon, color: "warning" },
-  { name: "Object-oriented programming", icon: AccountTreeOutlinedIcon, color: "secondary" },
-  { name: "Git & GitHub", icon: GitHubIcon, color: "info" },
-  { name: "MySQL", icon: StorageOutlinedIcon, color: "success" },
+  { name: "PHP", icon: CodeOutlinedIcon, to: "/preparephp" },
+  { name: "Laravel", icon: LayersOutlinedIcon, to:"/prepareLaravel" },
+  { name: "JavaScript", icon: DataObjectOutlinedIcon },
+  { name: "Object-oriented programming", icon: AccountTreeOutlinedIcon },
+  { name: "Git & GitHub", icon: GitHubIcon },
+  { name: "MySQL", icon: StorageOutlinedIcon },
 ];
 
 const InterviewPreparation = () => (
-  <Box sx={{ minHeight: "75vh", py: { xs: 9, md: 13 }, background: (theme) => `radial-gradient(ellipse at 84% 8%, ${alpha(theme.palette.secondary.main, 0.16)}, transparent 34%), radial-gradient(ellipse at 8% 66%, ${alpha(theme.palette.primary.main, 0.13)}, transparent 38%), radial-gradient(ellipse at 80% 90%, ${alpha(theme.palette.warning.main, 0.09)}, transparent 30%)` }}>
+  <Box sx={{ minHeight: "75vh", py: { xs: 9, md: 13 }, background: (theme) => theme.palette.mode === "light" ? "radial-gradient(ellipse at 82% 10%, rgba(18,157,135,.11), transparent 36%), radial-gradient(ellipse at 8% 72%, rgba(49,87,213,.08), transparent 35%)" : "radial-gradient(ellipse at 82% 10%, rgba(18,157,135,.13), transparent 36%), radial-gradient(ellipse at 8% 72%, rgba(49,87,213,.12), transparent 35%)" }}>
     <Container maxWidth="lg">
       <Chip icon={<PsychologyOutlinedIcon />} label="INTERVIEW PREPARATION" color="primary" variant="outlined" sx={{ mb: 3, fontWeight: 700, letterSpacing: ".08em" }} />
       <Typography variant="h1" sx={{ maxWidth: 940, fontFamily: '"Manrope", sans-serif', fontSize: { xs: "2.6rem", sm: "3.8rem", md: "4.7rem" }, lineHeight: 1.05, fontWeight: 800 }}>
@@ -60,7 +59,7 @@ const InterviewPreparation = () => (
         Build strong theoretical and practical knowledge of the language you plan to interview in. Learn its core concepts, use them in real code, and practice explaining when and why they matter.
       </Typography>
 
-      <Paper variant="outlined" sx={{ mt: { xs: 5, md: 7 }, p: { xs: 2.5, md: 4 }, borderRadius: 4, width: "100%", borderColor: (theme) => alpha(theme.palette.primary.main, 0.35), background: (theme) => `linear-gradient(135deg, ${alpha(theme.palette.primary.main, 0.07)}, ${alpha(theme.palette.background.paper, 0.96)} 46%, ${alpha(theme.palette.secondary.main, 0.07)})` }}>
+      <Paper variant="outlined" sx={{ mt: { xs: 5, md: 7 }, p: { xs: 2.5, md: 4 }, borderRadius: 3, width: "100%" }}>
         <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1 }}>
           <Box sx={{ display: "grid", placeItems: "center", width: 44, height: 44, borderRadius: 2, color: "primary.main", bgcolor: "action.hover" }}><PsychologyOutlinedIcon /></Box>
           <Typography variant="h5" sx={{ fontWeight: 800 }}>Start with chai. Discover if / else.</Typography>
@@ -69,15 +68,15 @@ const InterviewPreparation = () => (
           We already make decisions with conditions. Give the logic a familiar shape, then translate it into code.
         </Typography>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: 1.5 }}>
-          <Paper variant="outlined" sx={{ p: 2, borderRadius: 3, bgcolor: (theme) => alpha(theme.palette.primary.main, 0.09), borderColor: (theme) => alpha(theme.palette.primary.main, 0.35) }}>
+          <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "background.default" }}>
             <Stack direction="row" spacing={1} alignItems="center"><LocalCafeOutlinedIcon color="primary" /><Typography variant="overline" color="text.secondary" sx={{ fontWeight: 800 }}>IF · chai bani?</Typography></Stack>
             <Typography variant="h6" sx={{ mt: 1, fontWeight: 750 }}>Chai piyunga ☕</Typography>
           </Paper>
-          <Paper variant="outlined" sx={{ p: 2, borderRadius: 3, bgcolor: (theme) => alpha(theme.palette.secondary.main, 0.1), borderColor: (theme) => alpha(theme.palette.secondary.main, 0.4) }}>
+          <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "background.default" }}>
             <Stack direction="row" spacing={1} alignItems="center"><CoffeeOutlinedIcon color="primary" /><Typography variant="overline" color="text.secondary" sx={{ fontWeight: 800 }}>ELSE IF · coffee bani?</Typography></Stack>
             <Typography variant="h6" sx={{ mt: 1, fontWeight: 750 }}>Coffee piyunga ☕</Typography>
           </Paper>
-          <Paper variant="outlined" sx={{ p: 2, borderRadius: 3, bgcolor: (theme) => alpha(theme.palette.warning.main, 0.12), borderColor: (theme) => alpha(theme.palette.warning.main, 0.4) }}>
+          <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "background.default" }}>
             <Typography variant="overline" color="text.secondary" sx={{ fontWeight: 800 }}>ELSE · dono nahi?</Typography>
             <Typography variant="h6" sx={{ mt: 1, fontWeight: 750 }}>Kuch nahi piyunga</Typography>
           </Paper>
@@ -87,7 +86,7 @@ const InterviewPreparation = () => (
         </Typography>
       </Paper>
 
-      <Paper variant="outlined" sx={{ mt: 2, p: { xs: 2.5, md: 3 }, borderRadius: 4, width: "100%", borderColor: (theme) => alpha(theme.palette.info.main, 0.42), background: (theme) => `linear-gradient(110deg, ${alpha(theme.palette.info.main, 0.1)}, ${alpha(theme.palette.background.paper, 0.95)} 60%)` }}>
+      <Paper variant="outlined" sx={{ mt: 2, p: { xs: 2.5, md: 3 }, borderRadius: 3, width: "100%" }}>
         <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ sm: "center" }}>
           <Box sx={{ display: "grid", placeItems: "center", flex: "0 0 48px", height: 48, borderRadius: 2, color: "primary.main", bgcolor: "action.hover" }}><LoopOutlinedIcon /></Box>
           <Box>
@@ -101,9 +100,9 @@ const InterviewPreparation = () => (
 
       <Typography variant="h4" sx={{ mt: { xs: 6, md: 8 }, mb: 2.5, fontWeight: 800 }}>Turn understanding into interview practice</Typography>
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: 2 }}>
-        {practices.map(({ icon: Icon, title, description }, index) => (
-          <Paper key={title} variant="outlined" sx={{ p: 2.5, borderRadius: 3, borderColor: (theme) => alpha([theme.palette.primary.main, theme.palette.secondary.main, theme.palette.success.main][index], 0.4), background: (theme) => `linear-gradient(145deg, ${alpha([theme.palette.primary.main, theme.palette.secondary.main, theme.palette.success.main][index], 0.1)}, ${theme.palette.background.paper} 75%)` }}>
-            <Box sx={{ display: "grid", placeItems: "center", width: 44, height: 44, borderRadius: 2, color: ["primary.main", "secondary.main", "success.main"][index], bgcolor: (theme) => alpha([theme.palette.primary.main, theme.palette.secondary.main, theme.palette.success.main][index], 0.14) }}><Icon /></Box>
+        {practices.map(({ icon: Icon, title, description }) => (
+          <Paper key={title} variant="outlined" sx={{ p: 2.5, borderRadius: 3, bgcolor: "background.paper" }}>
+            <Box sx={{ display: "grid", placeItems: "center", width: 44, height: 44, borderRadius: 2, color: "primary.main", bgcolor: "action.hover" }}><Icon /></Box>
             <Typography variant="h6" sx={{ mt: 2, fontWeight: 800 }}>{title}</Typography>
             <Typography color="text.secondary" sx={{ mt: 1, lineHeight: 1.7 }}>{description}</Typography>
           </Paper>
@@ -113,12 +112,12 @@ const InterviewPreparation = () => (
         <CodeOutlinedIcon fontSize="small" color="primary" />
         <Typography variant="body2">Don’t just read code or memorize definitions. Write it, change it, debug it, and explain it in your own words.</Typography>
       </Stack>
-      <Paper variant="outlined" sx={{ mt: 3, p: { xs: 2.5, md: 3 }, borderRadius: 4, width: "100%" }}>
+      <Paper variant="outlined" sx={{ mt: 3, p: { xs: 2.5, md: 3 }, borderRadius: 3, width: "100%" }}>
         <Typography variant="h6" sx={{ fontWeight: 800 }}>For every concept, be ready to answer:</Typography>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" }, gap: 1.5, mt: 2 }}>
-          {questionPrompts.map(({ question, answer, color }) => (
-            <Box key={question} sx={{ p: 2, borderRadius: 2.5, bgcolor: (theme) => alpha(theme.palette[color].main, 0.13), border: "1px solid", borderColor: (theme) => alpha(theme.palette[color].main, 0.34) }}>
-              <Typography variant="overline" sx={{ color: `${color}.main`, fontWeight: 800, letterSpacing: ".08em" }}>{question}</Typography>
+          {questionPrompts.map(({ question, answer }) => (
+            <Box key={question} sx={{ p: 2, borderRadius: 2, bgcolor: "action.hover" }}>
+              <Typography variant="overline" color="primary.main" sx={{ fontWeight: 800, letterSpacing: ".08em" }}>{question}</Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, lineHeight: 1.65 }}>{answer}</Typography>
             </Box>
           ))}
@@ -130,9 +129,9 @@ const InterviewPreparation = () => (
           Explore key interview questions I’ve compiled from my personal interview experiences. Choose a topic below to get started—more categories coming soon.
         </Typography>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, 1fr)", sm: "repeat(3, 1fr)", lg: "repeat(6, 1fr)" }, gap: 1.5 }}>
-          {coreAreas.map(({ name, icon: Icon, color, to }) => (
-            <Paper key={name} component={to ? Link : "div"} to={to} variant="outlined" sx={{ p: 2, minHeight: 112, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", gap: 1, textAlign: "center", textDecoration: "none", color: "text.primary", borderRadius: 3, borderColor: (theme) => alpha(theme.palette[color].main, 0.35), background: (theme) => `linear-gradient(145deg, ${alpha(theme.palette[color].main, 0.12)}, ${theme.palette.background.paper} 80%)`, cursor: to ? "pointer" : "default", transition: "transform 160ms ease, box-shadow 160ms ease", "&:hover": to ? { transform: "translateY(-3px)", boxShadow: 4 } : undefined }}>
-              <Icon sx={{ color: `${color}.main`, fontSize: 28 }} />
+          {coreAreas.map(({ name, icon: Icon, to }) => (
+            <Paper key={name} component={to ? Link : "div"} to={to} variant="outlined" sx={{ p: 2, minHeight: 112, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", gap: 1, textAlign: "center", textDecoration: "none", color: "text.primary", borderRadius: 3, bgcolor: "background.paper", cursor: to ? "pointer" : "default", transition: "transform 160ms ease, box-shadow 160ms ease", "&:hover": to ? { transform: "translateY(-3px)", boxShadow: 4 } : undefined }}>
+              <Icon color="primary" sx={{ fontSize: 28 }} />
               <Typography variant="body2" sx={{ fontWeight: 750 }}>{name}</Typography>
               {to && <Typography variant="caption" color="primary.main" sx={{ fontWeight: 700 }}>Open questions →</Typography>}
             </Paper>
